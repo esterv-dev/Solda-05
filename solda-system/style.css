@@ -521,3 +521,126 @@ RESPONSIVO
   }
 
 }
+
+/* =====================================
+BOOT SCREEN
+===================================== */
+
+#bootScreen{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+        180deg,
+        #010409,
+        #020617
+    );
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:999999;
+
+    transition:1s;
+}
+
+#bootScreen.sumir{
+
+    opacity:0;
+
+    visibility:hidden;
+}
+
+.boot-container{
+
+    text-align:center;
+
+    width:500px;
+
+    max-width:90%;
+}
+
+
+
+.boot-container h1{
+ margin-bottom: 3vh;
+    font-size:70px;
+    font-weight:900;
+    letter-spacing:12px;
+
+    color:#38bdf8;
+
+    text-shadow:
+        0 0 20px #38bdf8,
+        0 0 50px #38bdf8,
+        0 0 100px #38bdf8;
+}
+
+.boot-subtitle{
+
+    color:#38bdf8;
+
+    letter-spacing:3px;
+
+    font-size:14px;
+
+    margin-bottom:40px;
+}
+
+.boot-progress{
+
+    width:100%;
+
+    height:10px;
+
+    background:
+    rgba(255,255,255,.08);
+
+    border-radius:999px;
+
+    overflow:hidden;
+
+    margin-bottom:20px;
+}
+
+#bootBar{
+
+    width:0%;
+
+    height:100%;
+
+    background:
+    linear-gradient(
+        90deg,
+        #38bdf8,
+        #4a13e2
+    );
+
+    transition:.4s;
+}
+
+#bootText{
+
+    color:#94a3b8;
+
+    font-size:15px;
+
+    letter-spacing:1px;
+}
+
+@keyframes flutuarBoot{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+}

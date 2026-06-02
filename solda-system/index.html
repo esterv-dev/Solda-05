@@ -11,6 +11,33 @@
   
   </head>
   <body>
+    <div id="bootScreen">
+
+    <div class="boot-container">
+
+        
+
+        <h1>SOLDATECH</h1>
+
+        <div class="boot-subtitle">
+            SISTEMA DE SOLDAGEM INTELIGENTE
+        </div>
+
+        <div class="boot-progress">
+
+            <div id="bootBar"></div>
+
+        </div>
+
+        <div id="bootText">
+
+            Inicializando Sistema...
+
+        </div>
+
+    </div>
+
+</div>
     <!-- MENU LATERAL -->
     <aside class="menu">
       <div class="logo">
@@ -47,8 +74,7 @@
         <div class="info">
           <div class="data" id="dataAtual"></div>
 <div class="hora" id="horaAtual"></div>
-
-          <div class="usuario">
+<div class="usuario">
   <p id="nomeUsuario">Carregando...</p>
   <span id="tipoUsuario">...</span>
 </div>
@@ -71,7 +97,8 @@
 
       <div class="grid-botoes">
 
-        <div class="btn azul" onclick="window.location.href= '../new-program/novoprograma.html'">
+       <div class="btn azul"
+onclick="novoPrograma()">
           <img src="../images/Novoprograma (2).png" class="icone">
           <h3>NOVO PROGRAMA</h3>
           <p>Criar um novo programa de soldagem</p>

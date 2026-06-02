@@ -2,15 +2,14 @@
 // FIREBASE
 // ======================================================
 
-import { auth } from "../login/firebase.js";
-
+import { auth, db } from "../solda-login/firebase.js";
 import {
   getDatabase,
   ref,
   get
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-const db = getDatabase();
+
 
 // ======================================================
 // VERIFICA LOGIN
@@ -35,11 +34,11 @@ auth.onAuthStateChanged(async (user) => {
 
       const dados = snapshot.val();
 
-      document.getElementById("nomeUsuario").innerText =
-        dados.nome || "Usuário";
+     document.getElementById("nomeUsuario").innerText =
+  dados.nome || "Usuário";
 
-      document.getElementById("tipoUsuario").innerText =
-        "Nível: " + (dados.tipo || "Operador");
+document.getElementById("tipoUsuario").innerText =
+  dados.cargo || "Operador";
 
     }
 

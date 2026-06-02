@@ -3,6 +3,7 @@ import { getDatabase } from "https://www.gstatic.com/firebasejs/10.12.2/firebase
 const db = getDatabase();
 
 let pontos = [];
+let trailPoints = [];
 
 let posicaoAtual = {
   x: 0,
@@ -331,9 +332,64 @@ head.add(nozzle);
 
 // ================= TRILHA =================
 
-let trailPoints = [];
-
 let trailLine;
+
+function desenharTrilha() {
+
+  if (trailLine) {
+    scene.remove(trailLine);
+  }
+
+  if (trailPoints.length < 2) {
+    return;
+  }
+
+  const geometry =
+    new THREE.BufferGeometry()
+      .setFromPoints(trailPoints);
+
+  const material =
+    new THREE.LineBasicMaterial({
+      color: "#22d3ee"
+    });
+
+  trailLine =
+    new THREE.Line(
+      geometry,
+      material
+    );
+
+  scene.add(trailLine);
+}
+
+// ================= NOVO PROGRAMA =================
+
+function iniciarNovoPrograma() {
+
+  pontos = [];
+
+  trailPoints = [];
+
+  posicaoAtual = {
+    x: 0,
+    y: 0,
+    z: 0
+  };
+
+  const lista =
+    document.getElementById("listaPontos");
+
+  if (lista) {
+    lista.innerHTML = "";
+  }
+
+  if (trailLine) {
+    scene.remove(trailLine);
+    trailLine = null;
+  }
+
+  atualizarUI();
+}
 
 function desenharTrilha() {
 
@@ -409,6 +465,26 @@ window.addEventListener(
   }
 );
 
+//voltar
+document
+.getElementById("btnVoltar")
+.addEventListener(
+    "click",
+    () => {
+
+        window.location.href =
+        "./index.html"; // ajuste o caminho
+
+    }
+);
+
+
 // ================= INIT =================
 
-atualizarUI();
+// ================= INIT =================
+
+window.addEventListener("load", () => {
+
+  iniciarNovoPrograma();
+
+});
